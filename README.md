@@ -57,6 +57,7 @@ Good to know:
 ## Caveats
 
 - **Color Mode detection.** The script knows Premiere is in Color Mode by reading the mode switcher at the top of the main window: only the active tab's label is bright, and it checks that the bright label sits where "Color" sits. Your panel layout doesn't matter. The positions (`COLOR_X` 284, `COLOR_W` 91) were measured at 200% Windows scaling and adjust to other Windows scaling settings. A different Premiere UI scale, a different language (a translated "Color" label has a different width) or a Premiere update may need recalibrating: see below.
+- **Grab only over a color control.** Caps Lock presses the mouse button wherever the pointer is. Over anything other than a color control, it acts like a click or drag there (a button, a clip, the playhead). Undo with Ctrl+Z as usual.
 - **Moving the mouse while holding also drags the value**, as it would by hand. Keep the mouse still while you use the wheels.
 - **Screen edges.** If the pointer reaches the edge of the screen, the script lets go, puts the pointer back on the control and grabs again. You'll see the HUD blink briefly, and that adds an extra undo step.
 - **Automatic let-go.** The script lets go by itself if Premiere leaves Color Mode or another app comes to the front. It checks once a second.
